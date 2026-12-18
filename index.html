@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special Message</title>
+<style>
+body{font-family:system-ui,sans-serif;text-align:center;padding:40px;background:#111;color:#fff}
+h1{font-size:42px}
+input,button{padding:12px;font-size:16px;border-radius:8px;border:0;margin:6px}
+button{background:#25D366;color:#fff;cursor:pointer}
+a{color:#25D366}
+</style>
+</head>
+<body>
+<h1>🎁 <span id="name">Friend</span></h1>
+<p>Sending some love to you dear. I love you very much❤️<p>
+<p>You have a special message!</p>
+<p>Have a great day, <span id="name2">Friend</span>.</p>
+<hr>
+<p>Create your own:</p>
+<input id="newname" placeholder="Enter a name">
+<button onclick="makeLink()">Make Link</button>
+<p id="link"></p>
+<script>
+const params = new URLSearchParams(location.search);
+const n = params.get('n') || 'Friend';
+document.getElementById('name').textContent = n;
+document.getElementById('name2').textContent = n;
+function makeLink(){
+  const name = document.getElementById('newname').value.trim() || 'Friend';
+  const url = location.origin + location.pathname + '?n=' + encodeURIComponent(name);
+  const text = encodeURIComponent(name + ', I made a special message for you: ' + url);
+  document.getElementById('link').innerHTML =
+    '<a target="_blank" href="https://wa.me/?text=' + text + '">Share on WhatsApp</a><br>' + url;
+}
+</script>
+</body>
+</html>
